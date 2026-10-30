@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arbeitszeitrechner</title>
+<style>
+    body {
+        margin: 0;
+        font-family: sans-serif;
+        font-size: 100%;
+    }
+
+    .LeerKopf {
+        height: 15vh;
+    }
+
+    .Kopf {
+        background-color: rgb(0, 0, 0);
+        height: 15vh;
+    }
+
+    .Ueberschrift {
+        font-weight: bolder;
+        font-size: xx-large;
+        color: white;
+        padding-top: 1%;
+        margin-left: 2%;
+
+    }
+
+    .Innen {
+        padding-top: 5%;
+        padding-left: 50vh;
+    }
+
+    .Flexbox {
+        display: flex;
+    }
+    .Raster {
+    display: grid;
+    grid-template-columns: max-content 200px;
+    gap: 1rem;
+    }
+    
+    .durchsichtig {
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+    
+</style>
+<script src="script.js"></script>
+</head>
+
+<body>
+
+<div class="LeerKopf">
+</div>
+
+<div class="Kopf">
+    <div class="Ueberschrift">Arbeitszeitrechner</div>
+</div>
+
+<Div class="Innen">
+    
+    <h1 id="Arbeitszeitrechner">Arbeitszeitrechner</h1>
+    Bist du minderjährig? <input type="checkbox" id="minderjaehrig"> <br><br>
+    <div class="Raster">
+        <label for="sollStunden">Soll Stunden</label>
+        <input type="number" value="7" id="sollStunden" >
+        <label for="sollMin">Soll Minuten</label>
+        <input type="number" value="48" id="sollMin">
+        <label for="einStunden">Stunde der Ankunft</label>
+        <input type="number" id="einStunden">
+        <label for="einMinuten">Minute der Ankunft</label>
+        <input type="number" id="einMinuten">
+
+        <label for="ueberStunden">Stunden Über</label>
+        <input type="number" id="ueberStunden">
+        <label for="ueberMinuten">Minuten Über</label>
+        <input type="number" id="ueberMinuten">
+   
+    </div>
+    <p><button onclick="calc()">Berechnen</button></p>
+    Du kannst um <output id="gehzeit"></output> gehen    
+    </div>
+
+</Div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
