@@ -1,5 +1,16 @@
+function collapse() {
+    var toggle = document.getElementById("MjWillUesAufb");
+    if (toggle.style.display === "none") {
+        toggle.style.display = "block";
+    } else {
+        toggle.style.display = "none";
+    }
+
+}
+
 function calc() {
 let minderjaehrig = document.getElementById("minderjaehrig").checked;    
+let mjZwoelfUes = document.getElementById("MJUES").checked;
 
 let minStunden = Number(document.getElementById("sollStunden").value);
 let minMinuten = Number(document.getElementById("sollMin").value);
@@ -16,8 +27,14 @@ let ausMinuten;
 ausStunden = einStunden + minStunden;
 ausMinuten = einMinuten + minMinuten;
 
-ausStunden = ausStunden - stundenueber;
-ausMinuten = ausMinuten - minutenueber;
+if (minderjaehrig && mjZwoelfUes) {
+    ausMinuten = ausMinuten + 12;
+}
+   
+    ausMinuten = ausMinuten - minutenueber;
+    ausStunden = ausStunden - stundenueber;
+
+
 
 if (minderjaehrig && minStunden > 6) {
     ausStunden = ausStunden + 1;
@@ -26,6 +43,8 @@ if (minderjaehrig && minStunden > 6) {
 } else if (minStunden >= 6) {
     ausMinuten = ausMinuten + 30;
 }
+
+
 
 while (ausMinuten >= 60) {
     ausMinuten = ausMinuten - 60; ausStunden = ausStunden + 1;
