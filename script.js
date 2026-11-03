@@ -57,6 +57,9 @@ if (isNaN(minutenueber)) {
 let ausStunden;
 let ausMinuten;
 
+let plusmin = document.getElementById("plusMin").value;
+
+
 ausStunden = einStunden + minStunden;
 ausMinuten = einMinuten + minMinuten;
 
@@ -64,18 +67,26 @@ if (minderjaehrig && mjZwoelfUes) {
     ausMinuten = ausMinuten + 12;
 }
    
+if (plusmin === "abb") {
     ausMinuten = ausMinuten - minutenueber;
     ausStunden = ausStunden - stundenueber;
+}
 
+if (plusmin === "auf") {
+    ausMinuten = ausMinuten + minutenueber;
+    ausStunden = ausStunden + stundenueber;
+}
 
+console.log(plusmin)
 
-if (minderjaehrig && minStunden > 6) {
+if (minderjaehrig && ausStunden > 6) {
     ausStunden = ausStunden + 1;
-} else if (minStunden >= 9) {
+} else if (ausStunden >= 9) {
     ausMinuten = ausMinuten + 45;
-} else if (minStunden >= 6) {
+} else if (ausStunden >= 6) {
     ausMinuten = ausMinuten + 30;
 }
+
 
 
 

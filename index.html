@@ -73,8 +73,12 @@
         
         <label for="einZeit">Dienstantritt</label>
         <input type="time" value="00:00" id="einZeit">
-
-        <label for="mehrZeit">Überstunden und Minuten zum Abbauen</label>
+        <label for="plusMin">Willst du Überstunden auf oder abbauen?</label>
+        <select name="Wähle aus:" id="plusMin">
+            <option value="abb" id="minus">Abbauen</option>
+            <option value="auf" id="plus">Aufbauen</option>
+        </select>
+        <label for="mehrZeit">Überstunden und Minuten</label>
         <input type="time" value="00:00" id="mehrZeit">
     </div>
     <p><button onclick="calc()">Berechnen</button></p>
