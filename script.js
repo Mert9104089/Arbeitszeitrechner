@@ -12,14 +12,47 @@ function calc() {
 let minderjaehrig = document.getElementById("minderjaehrig").checked;    
 let mjZwoelfUes = document.getElementById("MJUES").checked;
 
-let minStunden = Number(document.getElementById("sollStunden").value);
-let minMinuten = Number(document.getElementById("sollMin").value);
+let sollZeit = document.getElementById("sollZeit").value;
+let sollTeil = sollZeit.split(":");
 
-let einStunden = Number(document.getElementById("einStunden").value);
-let einMinuten = Number(document.getElementById("einMinuten").value);
+let minStunden = Number(sollTeil[0]);
+let minMinuten = Number(sollTeil[1]);
 
-let stundenueber = Number(document.getElementById("ueberStunden").value);
-let minutenueber = Number(document.getElementById("ueberMinuten").value);
+if (isNaN(minStunden)) {
+    minStunden = 0;
+}
+
+if (isNaN(minMinuten)) {
+    minMinuten = 0;
+}
+
+let einZeit = document.getElementById("einZeit").value;
+let einTeil = einZeit.split(":");
+
+let einStunden = Number(einTeil[0]);
+let einMinuten = Number(einTeil[1]);
+
+if (isNaN(einStunden)) {
+    einStunden = 0;
+}
+
+if (isNaN(einMinuten)) {
+    einMinuten = 0;
+}
+
+let mehrZeit = document.getElementById("mehrZeit").value;
+let mehrTeil = mehrZeit.split(":");
+
+let stundenueber = Number(mehrTeil[0]);
+let minutenueber = Number(mehrTeil[1]);
+
+if (isNaN(stundenueber)) {
+    stundenueber = 0;
+}
+ 
+if (isNaN(minutenueber)) {
+    minutenueber = 0;
+}
 
 let ausStunden;
 let ausMinuten;

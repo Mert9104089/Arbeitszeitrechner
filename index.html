@@ -68,20 +68,14 @@
     <h1 id="Arbeitszeitrechner">Arbeitszeitrechner</h1>
     Bist du minderjährig? <input type="checkbox" id="minderjaehrig" onclick="collapse()"> <span id="MjWillUesAufb" style="display: none;">Willst du 12 Minuten aufbauen?<input type="checkbox" id="MJUES" "></span>  <br><br>
     <div class="Raster">
-        <label for="sollStunden">Soll Stunden</label>
-        <input type="number" value="7" id="sollStunden" >
-        <label for="sollMin">Soll Minuten</label>
-        <input type="number" value="48" id="sollMin">
-        <label for="einStunden">Stunde der Ankunft</label>
-        <input type="number" id="einStunden">
-        <label for="einMinuten">Minute der Ankunft</label>
-        <input type="number" id="einMinuten">
+        <label for="sollZeit">Soll Zeit</label>
+        <input type="time" value="07:48" id="sollZeit">
+        
+        <label for="einZeit">Dienstantritt</label>
+        <input type="time" value="00:08" id="einZeit">
 
-        <label for="ueberStunden">Stunden Über</label>
-        <input type="number" id="ueberStunden">
-        <label for="ueberMinuten">Minuten Über</label>
-        <input type="number" id="ueberMinuten">
-   
+        <label for="mehrZeit">Überstunden und Minuten zum Abbauen</label>
+        <input type="time" value="00:00" id="mehrZeit">
     </div>
     <p><button onclick="calc()">Berechnen</button></p>
     Du kannst um <output id="gehzeit"></output> gehen    
