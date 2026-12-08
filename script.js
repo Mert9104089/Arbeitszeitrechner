@@ -70,6 +70,8 @@ if (minderjaehrig && mjZwoelfUes) {
 if (plusmin === "abb") {
     ausMinuten = ausMinuten - minutenueber;
     ausStunden = ausStunden - stundenueber;
+    stundenueber = stundenueber * -1;
+    minutenueber = minutenueber * -1;
 }
 
 if (plusmin === "auf") {
@@ -79,11 +81,15 @@ if (plusmin === "auf") {
 
 console.log(plusmin)
 
-if (minderjaehrig && ausStunden > 6) {
+while (ausMinuten >= 60) {
+    ausMinuten = ausMinuten - 60; ausStunden = ausStunden + 1;
+}
+
+if (minderjaehrig && minStunden > 6) {
     ausStunden = ausStunden + 1;
-} else if (ausStunden >= 9) {
+} else if (minStunden + stundenueber > 9) {
     ausMinuten = ausMinuten + 45;
-} else if (ausStunden >= 6) {
+} else if (minStunden + stundenueber > 6) {
     ausMinuten = ausMinuten + 30;
 }
 
